@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="VelvetStream — about the project and frequently asked questions">
+    <title>VelvetStream | About</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body id="top">
+    <header class="site-header sticky-top">
+      <nav class="navbar navbar-expand-lg navbar-dark container py-3">
+        <a class="navbar-brand brand" href="index.html">
+          <b>V</b> velvet<span>stream</span>
+        </a>
+
+        <button
+          type="button"
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#nav"
+          aria-controls="nav"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div id="nav" class="collapse navbar-collapse">
+          <ul class="navbar-nav ms-lg-5 me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="discover.html">Discover</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="discover.html#my-list">
+                My List <span id="list-count">0</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="about.html">About</a>
+            </li>
+          </ul>
+
+          <button
+            id="signin-btn"
+            type="button"
+            class="btn btn-outline-light rounded-pill btn-sm signin-pill mt-2 mt-lg-0"
+            data-bs-toggle="modal"
+            data-bs-target="#demoModal">
+            Sign in
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">A LITTLE ABOUT US</p>
+          <h1>Stories have a <span>home.</span></h1>
+          <p class="hero-copy mb-0">
+            VelvetStream is a student-built streaming concept designed around one idea:
+            finding something brilliant to watch should feel as good as watching it.
+          </p>
+        </div>
+      </section>
+
+      <section id="about" class="container section-block pt-4">
+        <div class="row g-4 mb-5">
+          <div class="col-md-4">
+            <div class="feature-card">
+              <p class="eyebrow">01 · CURATED VAULT</p>
+              <h3>Hand-picked titles</h3>
+              <p class="muted small mb-0">
+                Browse movies, series, and documentaries loaded from <code>catalogue.json</code>
+                with instant search, genre filtering, and format tags.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature-card">
+              <p class="eyebrow">02 · ON-SITE PLAYBACK</p>
+              <h3>Watch right here</h3>
+              <p class="muted small mb-0">
+                Every title opens in an interactive spotlight player so trailers stream
+                directly inside the site without leaving VelvetStream.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature-card">
+              <p class="eyebrow">03 · VELVET PASS</p>
+              <h3>Personal My List</h3>
+              <p class="muted small mb-0">
+                Save favourites to My List and keep your preview profile synced across
+                Home, Discover, and About using browser storage.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <p class="eyebrow">THE CONCEPT</p>
+            <h2>Built for cinema <span>lovers.</span></h2>
+
+            <p class="muted">
+              VelvetStream brings together a curated sample catalogue, responsive
+              poster browsing, saved watchlists, and embedded trailer playback in a
+              lightweight static site that runs cleanly from a single folder.
+            </p>
+
+            <p class="muted small">
+              This is an academic demonstration, not a real subscription service
+              and not affiliated with film studios.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a href="discover.html" class="btn btn-stream">
+                Explore the catalogue
+              </a>
+              <a href="index.html" class="btn btn-glass">
+                Back to Home
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-5 help-card">
+            <h3>Need a hand?</h3>
+            <p class="muted">
+              Contact the project team:
+              <a href="mailto:hello@velvetstream.example">
+                hello@velvetstream.example
+              </a>
+            </p>
+
+            <details open>
+              <summary>Is this a real streaming service?</summary>
+              <p>No. It is a front-end course project.</p>
+            </details>
+
+            <details>
+              <summary>Where do videos come from?</summary>
+              <p>Embedded YouTube trailers mapped by <code>youtubeId</code> in <code>catalogue.json</code>, played directly on the site.</p>
+            </details>
+
+            <details>
+              <summary>Does My List stay saved?</summary>
+              <p>Yes, in the same browser using localStorage across all pages.</p>
+            </details>
+
+            <details>
+              <summary>How do I play videos without Error 153?</summary>
+              <p>YouTube requires an <code>http://</code> or <code>https://</code> origin for embedded players, so opening HTML files directly via <code>file://</code> triggers Error 153. Uploading this folder to GitHub Pages (or opening with VS Code Live Server) enables direct YouTube playback, or you can attach local <code>.mp4</code> / <code>.webm</code> files directly in the player modal.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <b>Velvet<span>Stream</span></b>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="index.html">Home</a>
+          <a href="discover.html">Discover</a>
+          <a href="about.html">About</a>
+        </div>
+        <span>© 2026 VelvetStream · Creative streaming concept</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <div
+      class="modal fade"
+      id="demoModal"
+      tabindex="-1"
+      aria-labelledby="demo-modal-title"
+      aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content velvet-modal">
+          <div class="modal-header border-0 pb-1">
+            <div>
+              <p class="eyebrow mb-1">VELVET PASS</p>
+              <h2 id="demo-modal-title" class="h4 mb-0">Welcome back</h2>
+            </div>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close">
+            </button>
+          </div>
+
+          <div class="modal-body pt-2">
+            <div id="signed-in-panel" class="profile-card d-none">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div id="profile-avatar" class="profile-avatar" aria-hidden="true">V</div>
+                <div class="min-w-0">
+                  <strong id="profile-name" class="d-block text-truncate"></strong>
+                  <span id="profile-email" class="muted small d-block text-truncate"></span>
+                </div>
+              </div>
+
+              <p id="profile-list-summary" class="small muted mb-3"></p>
+
+              <div class="d-flex flex-wrap gap-2">
+                <button
+                  id="edit-profile-btn"
+                  type="button"
+                  class="btn btn-glass btn-sm flex-grow-1">
+                  Edit profile
+                </button>
+                <button
+                  id="signout-btn"
+                  type="button"
+                  class="btn btn-outline-danger btn-sm flex-grow-1">
+                  Sign out
+                </button>
+              </div>
+            </div>
+
+            <form id="demo-form" novalidate>
+              <p class="muted small mb-3">
+                Preview sign-in only. No account is created and no password or
+                payment details are collected.
+              </p>
+
+              <div class="mb-3">
+                <label for="demo-name" class="form-label">Display name</label>
+                <input
+                  id="demo-name"
+                  type="text"
+                  class="form-control velvet-input"
+                  placeholder="e.g. Jordan Lee"
+                  autocomplete="name"
+                  required
+                  minlength="2">
+                <div class="invalid-feedback">
+                  Please enter at least 2 characters for your display name.
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="demo-email" class="form-label">Email address</label>
+                <input
+                  id="demo-email"
+                  type="email"
+                  class="form-control velvet-input"
+                  placeholder="jordan@example.com"
+                  autocomplete="email"
+                  required>
+                <div class="invalid-feedback">
+                  Please enter a valid email address.
+                </div>
+              </div>
+
+              <div class="form-check mb-3">
+                <input
+                  id="demo-remember"
+                  type="checkbox"
+                  class="form-check-input velvet-check"
+                  checked>
+                <label for="demo-remember" class="form-check-label small muted">
+                  Keep me signed in on this browser
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-stream w-100">
+                Continue to preview
+              </button>
+            </form>
+
+            <p id="form-feedback" class="small mt-3 mb-0" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="site-toast" class="toast text-bg-dark border border-secondary-subtle">
+        <div id="toast-message" class="toast-body">Updated.</div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

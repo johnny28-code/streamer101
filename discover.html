@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="VelvetStream — discover curated movies, series, and documentaries">
+    <title>VelvetStream | Discover</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body id="top">
+    <header class="site-header sticky-top">
+      <nav class="navbar navbar-expand-lg navbar-dark container py-3">
+        <a class="navbar-brand brand" href="index.html">
+          <b>V</b> velvet<span>stream</span>
+        </a>
+
+        <button
+          type="button"
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#nav"
+          aria-controls="nav"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div id="nav" class="collapse navbar-collapse">
+          <ul class="navbar-nav ms-lg-5 me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="discover.html">Discover</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#my-list">
+                My List <span id="list-count">0</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+          </ul>
+
+          <button
+            id="signin-btn"
+            type="button"
+            class="btn btn-outline-light rounded-pill btn-sm signin-pill mt-2 mt-lg-0"
+            data-bs-toggle="modal"
+            data-bs-target="#demoModal">
+            Sign in
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">CURATED COLLECTION</p>
+          <h1>Discover your next <span>favourite.</span></h1>
+          <p class="hero-copy mb-0">
+            Search the full VelvetStream vault by title, genre, or format and play
+            trailers right inside the site.
+          </p>
+        </div>
+      </section>
+
+      <section id="browse" class="container section-block pt-4">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FIND YOUR NEXT FAVOURITE</p>
+            <h2>Explore the <span>vault</span></h2>
+          </div>
+
+          <button
+            id="clear-filters"
+            type="button"
+            class="btn btn-sm btn-glass d-none">
+            Clear filters
+          </button>
+        </div>
+
+        <div class="row g-3 filter-panel mb-4">
+          <div class="col-md-6">
+            <label class="form-label" for="search-input">Search titles</label>
+            <input
+              id="search-input"
+              type="search"
+              class="form-control velvet-input"
+              placeholder="Title, genre or keyword"
+              autocomplete="off">
+          </div>
+
+          <div class="col-6 col-md-3">
+            <label class="form-label" for="genre-filter">Genre</label>
+            <select id="genre-filter" class="form-select velvet-input">
+              <option value="all">All genres</option>
+            </select>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <label class="form-label" for="type-filter">Content type</label>
+            <select id="type-filter" class="form-select velvet-input">
+              <option value="all">Everything</option>
+              <option>Movie</option>
+              <option>Documentary</option>
+              <option>Series</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="catalogue-status" class="muted small" role="status">
+          Loading collection…
+        </p>
+        <div id="catalogue-grid" class="row g-4"></div>
+      </section>
+
+      <section id="my-list" class="container section-block">
+        <div class="section-heading">
+          <div>
+            <p id="my-list-eyebrow" class="eyebrow">SAVED FOR LATER</p>
+            <h2>Your <span>My List</span></h2>
+          </div>
+
+          <button
+            id="clear-list-btn"
+            type="button"
+            class="btn btn-sm btn-glass d-none">
+            Clear list
+          </button>
+        </div>
+
+        <div id="my-list-grid" class="row g-4"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <b>Velvet<span>Stream</span></b>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="index.html">Home</a>
+          <a href="discover.html">Discover</a>
+          <a href="about.html">About</a>
+        </div>
+        <span>© 2026 VelvetStream · Creative streaming concept</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <div
+      class="modal fade"
+      id="titleModal"
+      tabindex="-1"
+      aria-labelledby="title-modal-heading"
+      aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content velvet-modal">
+          <div class="modal-header border-0">
+            <span id="title-modal-heading" class="eyebrow mb-0">TITLE SPOTLIGHT</span>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close">
+            </button>
+          </div>
+
+          <div id="title-modal-body" class="modal-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="demoModal"
+      tabindex="-1"
+      aria-labelledby="demo-modal-title"
+      aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content velvet-modal">
+          <div class="modal-header border-0 pb-1">
+            <div>
+              <p class="eyebrow mb-1">VELVET PASS</p>
+              <h2 id="demo-modal-title" class="h4 mb-0">Welcome back</h2>
+            </div>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close">
+            </button>
+          </div>
+
+          <div class="modal-body pt-2">
+            <div id="signed-in-panel" class="profile-card d-none">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div id="profile-avatar" class="profile-avatar" aria-hidden="true">V</div>
+                <div class="min-w-0">
+                  <strong id="profile-name" class="d-block text-truncate"></strong>
+                  <span id="profile-email" class="muted small d-block text-truncate"></span>
+                </div>
+              </div>
+
+              <p id="profile-list-summary" class="small muted mb-3"></p>
+
+              <div class="d-flex flex-wrap gap-2">
+                <button
+                  id="edit-profile-btn"
+                  type="button"
+                  class="btn btn-glass btn-sm flex-grow-1">
+                  Edit profile
+                </button>
+                <button
+                  id="signout-btn"
+                  type="button"
+                  class="btn btn-outline-danger btn-sm flex-grow-1">
+                  Sign out
+                </button>
+              </div>
+            </div>
+
+            <form id="demo-form" novalidate>
+              <p class="muted small mb-3">
+                Preview sign-in only. No account is created and no password or
+                payment details are collected.
+              </p>
+
+              <div class="mb-3">
+                <label for="demo-name" class="form-label">Display name</label>
+                <input
+                  id="demo-name"
+                  type="text"
+                  class="form-control velvet-input"
+                  placeholder="e.g. Jordan Lee"
+                  autocomplete="name"
+                  required
+                  minlength="2">
+                <div class="invalid-feedback">
+                  Please enter at least 2 characters for your display name.
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="demo-email" class="form-label">Email address</label>
+                <input
+                  id="demo-email"
+                  type="email"
+                  class="form-control velvet-input"
+                  placeholder="jordan@example.com"
+                  autocomplete="email"
+                  required>
+                <div class="invalid-feedback">
+                  Please enter a valid email address.
+                </div>
+              </div>
+
+              <div class="form-check mb-3">
+                <input
+                  id="demo-remember"
+                  type="checkbox"
+                  class="form-check-input velvet-check"
+                  checked>
+                <label for="demo-remember" class="form-check-label small muted">
+                  Keep me signed in on this browser
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-stream w-100">
+                Continue to preview
+              </button>
+            </form>
+
+            <p id="form-feedback" class="small mt-3 mb-0" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="site-toast" class="toast text-bg-dark border border-secondary-subtle">
+        <div id="toast-message" class="toast-body">Updated.</div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
